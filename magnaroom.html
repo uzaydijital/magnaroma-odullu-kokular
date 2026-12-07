@@ -58,7 +58,8 @@ img{display:block;max-width:100%}
 .m-badge--out{background:var(--navy);color:#fff}
 .m-card.is-out .m-card__img img{opacity:.55;filter:grayscale(.4)}
 /* yatay kaydırma */
-.m-rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/4.3);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.m-rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/4.3);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none;-ms-overflow-style:none}
+.m-rail::-webkit-scrollbar{display:none}
 .m-rail>*{scroll-snap-align:start}
 .m-rail-nav{display:flex;gap:8px}
 .m-arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--navy)}

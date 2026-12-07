@@ -58,7 +58,8 @@ img{display:block;max-width:100%}
 .m-badge--out{background:var(--navy);color:#fff}
 .m-card.is-out .m-card__img img{opacity:.55;filter:grayscale(.4)}
 /* yatay kaydırma */
-.m-rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/4.3);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.m-rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/4.3);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none;-ms-overflow-style:none}
+.m-rail::-webkit-scrollbar{display:none}
 .m-rail>*{scroll-snap-align:start}
 .m-rail-nav{display:flex;gap:8px}
 .m-arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--navy)}
@@ -126,7 +127,7 @@ html,body{background:#fff}
 .sk-tab.is-on::before{content:"";position:absolute;left:16px;right:16px;top:-1px;height:3px;border-radius:0 0 3px 3px;background:var(--orange)}
 .sk-tab.is-on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#fff}
 .sk-panel{background:#fff;border:1px solid var(--line);border-radius:0 0 22px 22px;padding:20px 18px 16px;margin-top:-1px}
-.sk-ph{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.sk-ph{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-bottom:14px}
 .sk-ph p{font-family:var(--serif);font-size:22px;line-height:1.2;color:var(--navy);max-width:640px}
 .sk-ph p em{color:var(--red,#b3192b)}
 .sk .m-card__meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -142,14 +143,14 @@ html,body{background:#fff}
  .sk-tab b{font-size:13.5px;line-height:1.25}
  .sk-tab small{display:none}
  .sk-panel{padding:14px 12px 12px}
- .sk-ph p{font-size:18px}
+ .sk-ph{display:none}
 }
 </style></head>
 <body>
 <section class="sk">
   <div class="sk-tabs" id="sk-tabs" role="tablist" aria-label="Seçkiler"></div>
   <div class="sk-panel" role="tabpanel">
-    <div class="sk-ph"><p id="sk-ac"></p>
+    <div class="sk-ph">
       <div class="m-rail-nav"><button class="m-arrow" data-rail="#sk-rail" data-geri aria-label="Geri">←</button><button class="m-arrow" data-rail="#sk-rail" aria-label="İleri">→</button></div></div>
     <div class="m-rail" id="sk-rail"></div>
   </div>
@@ -245,7 +246,6 @@ function railKur(kok) {
   }).join('');
   function ciz(k) {
     var sc = secs.find(function (s) { return s.k === k; }), l = liste(sc), r = $('#sk-rail');
-    $('#sk-ac').innerHTML = sc.ac;
     r.innerHTML = l.map(function (p) {
       var puan = p.rc ? YILDIZ + String(p.ar.toFixed(1)).replace('.', ',') + ' · ' + p.rc + ' yorum' : '';
       return kart(p, '<div class="m-card__meta"><i>55 ml</i>' + puan + '</div>');
