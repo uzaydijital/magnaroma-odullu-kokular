@@ -114,7 +114,7 @@ img{display:block;max-width:100%}
 .m-dark .m-eyebrow::before{background:var(--orange)}
 .m-arrow:hover{border-color:var(--red);color:var(--red)}
 
-.sk{border-radius:24px;background:var(--soft);padding:30px 24px 26px}
+.sk{border-radius:24px;background:var(--soft);padding:24px 24px 24px}
 .sk-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
 .sk-head .m-title{font-size:clamp(28px,3.4vw,40px)}
 .sk-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative;z-index:1}
@@ -140,9 +140,9 @@ img{display:block;max-width:100%}
 #sk-rail.gir>*:nth-child(2){animation-delay:.05s}#sk-rail.gir>*:nth-child(3){animation-delay:.1s}#sk-rail.gir>*:nth-child(4){animation-delay:.15s}#sk-rail.gir>*:nth-child(5){animation-delay:.2s}
 @keyframes skGir{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (max-width:820px){
- .sk{padding:24px 12px 18px}
+ .sk{padding:16px 12px 14px}
  .sk-tabs{gap:5px}
- .sk-tab{flex-direction:column;align-items:center;text-align:center;gap:6px;padding:11px 6px 12px}
+ .sk-tab{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:12px 6px 13px}
  .sk-tab .ik{width:36px;height:36px}
  .sk-tab b{font-size:13px}
  .sk-tab small{display:none}
@@ -153,16 +153,12 @@ img{display:block;max-width:100%}
 </style></head>
 <body>
 <section class="sk">
-  <div class="sk-head">
-    <div><span class="m-eyebrow">Magnaroma seçkileri</span><h2 class="m-title">Kokunu <em>niyetine</em> göre seç</h2></div>
-  </div>
   <div class="sk-tabs" id="sk-tabs" role="tablist" aria-label="Seçkiler"></div>
   <div class="sk-panel" role="tabpanel">
     <div class="sk-ph"><p id="sk-ac"></p>
       <div class="m-rail-nav"><button class="m-arrow" data-rail="#sk-rail" data-geri aria-label="Geri">←</button><button class="m-arrow" data-rail="#sk-rail" aria-label="İleri">→</button></div></div>
     <div class="m-rail" id="sk-rail"></div>
   </div>
-  <div class="sk-foot"><a class="m-btn m-btn--navy" id="sk-tumu" href="https://magnaroma.com.tr/premium-nis-parfumler" target="_top">Bütün Niş kokular →</a></div>
 </section>
 <script>
 /* ===== AYAR =====
@@ -242,7 +238,7 @@ function railKur(kok) {
   var secs = AYAR.seckiler.filter(function (s) { return liste(s).length; });
   $('#sk-tabs').innerHTML = secs.map(function (s, i) {
     return '<button class="sk-tab' + (i ? '' : ' is-on') + '" role="tab" data-k="' + s.k + '" aria-selected="' + (i ? 'false' : 'true') + '">' +
-      '<span class="ik"><svg viewBox="0 0 24 24" aria-hidden="true">' + s.ikon + '</svg></span><span><b>' + s.ad + '</b><small>' + s.alt + '</small></span></button>';
+      '<span><b>' + s.ad + '</b><small>' + s.alt + '</small></span></button>';
   }).join('');
   function ciz(k) {
     var sc = secs.find(function (s) { return s.k === k; }), l = liste(sc), r = $('#sk-rail');
