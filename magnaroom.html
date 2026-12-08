@@ -122,7 +122,14 @@ img{display:block;max-width:100%}
 .mr-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:16px;flex-wrap:wrap}
 .mr-head .m-title{font-size:clamp(26px,3.2vw,36px)}
 .mr-lead{font-size:15px;color:var(--muted);margin-top:6px;max-width:560px}
-.mr-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;position:relative;z-index:1}
+.mr-tw{display:flex;align-items:center;gap:8px;position:relative;z-index:1}
+.mr-tabs{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;position:relative;scroll-behavior:smooth}
+.mr-tok{flex:none;display:none;place-items:center;width:36px;height:36px;margin-bottom:4px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;box-shadow:0 4px 12px -6px rgba(20,33,61,.35)}
+.mr-tok svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.mr-tw.tasar .mr-tok{display:grid}
+.mr-tw.son .mr-tok svg{transform:rotate(180deg)}
+.mr-tw.tasar:not(.son) .mr-tok{animation:mrDurt 1.6s ease-in-out 3}
+@keyframes mrDurt{0%,100%{transform:none}50%{transform:translateX(4px)}}
 .mr-tabs::-webkit-scrollbar{display:none}
 .mr-tab{flex:1 0 auto;display:flex;align-items:center;gap:10px;padding:11px 16px 12px;border:1px solid transparent;border-bottom:0;border-radius:16px 16px 0 0;background:rgba(0,0,0,.05);cursor:pointer;font:inherit;color:var(--muted);text-align:left;transition:background .15s,color .15s;position:relative}
 .mr-tab:hover{background:rgba(0,0,0,.09);color:var(--navy)}
@@ -155,7 +162,7 @@ img{display:block;max-width:100%}
       <div><span class="m-eyebrow">Yeni koleksiyon</span><h2 class="m-title">Evinin havasını <em>seç</em></h2>
       <p class="mr-lead">Bir koku ailesine dokun, altındaki ürünler ona göre değişsin.</p></div>
     </div>
-    <div class="mr-tabs" id="mr-tabs" role="tablist" aria-label="Koku aileleri"></div>
+    <div class="mr-tw" id="mr-tw"><div class="mr-tabs" id="mr-tabs" role="tablist" aria-label="Koku aileleri"></div><button class="mr-tok" id="mr-tok" type="button" aria-label="Diğer koku aileleri"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
     <div class="mr-panel" role="tabpanel" id="mr-panel">
       <div class="mr-ph"><div><b id="mr-pt"></b><span id="mr-pa"></span></div>
         <div class="m-rail-nav"><button class="m-arrow" data-rail="#mr-rail" data-geri aria-label="Geri">←</button><button class="m-arrow" data-rail="#mr-rail" aria-label="İleri">→</button></div></div>
@@ -171,7 +178,6 @@ img{display:block;max-width:100%}
 var AYAR = {
   // "y": 1 olan ürünler (veri.json) Yeni etiketi alır ve öne çıkar.
   modlar: [
-    { k: 'hepsi', ad: 'Tümü', alt: 'Bütün koleksiyon', ikon: '<path d="M3.5 10.5 12 3.5l8.5 7V20.5h-5.5v-6h-6v6H3.5z"/>' },
     { k: 'sicak', ad: 'Sıcak & Odunsu', alt: 'Kış akşamı, salon', ikon: '<path d="M8.5 10.5h7v10h-7z"/><path d="M12 3.5c1.8 2.2 2 3.8 0 5.5-2-1.7-1.8-3.3 0-5.5z"/><path d="M12 9v1.5"/>' },
     { k: 'tatli', ad: 'Tatlı & Meyveli', alt: 'Neşeli, enerjik', ikon: '<circle cx="7.5" cy="16.5" r="3.5"/><circle cx="16.5" cy="17" r="3.5"/><path d="M7.5 13C8.5 8.5 11.5 5 15.5 3.5M16.5 13.5c-.2-4-.5-7-1-10M15.5 3.5c2 0 3.8 1 5 2.8"/>' },
     { k: 'ciceksi', ad: 'Çiçeksi', alt: 'Yatak odası, huzur', ikon: '<circle cx="12" cy="12" r="2.3"/><path d="M12 9.7c-1.9-2.8-1.9-5.6 0-6.2 1.9.6 1.9 3.4 0 6.2zM12 14.3c1.9 2.8 1.9 5.6 0 6.2-1.9-.6-1.9-3.4 0-6.2zM9.7 12c-2.8 1.9-5.6 1.9-6.2 0 .6-1.9 3.4-1.9 6.2 0zM14.3 12c2.8-1.9 5.6-1.9 6.2 0-.6 1.9-3.4 1.9-6.2 0z"/>' },
@@ -245,9 +251,20 @@ function railKur(kok) {
     }).join('');
     r.scrollLeft = 0; r.classList.remove('gir'); void r.offsetWidth; r.classList.add('gir');
   }
-  $$('.mr-tab').forEach(function (b) { b.onclick = function () { $$('.mr-tab').forEach(function (x) { x.classList.toggle('is-on', x === b); x.setAttribute('aria-selected', x === b); }); ciz(b.dataset.k); }; });
+  $$('.mr-tab').forEach(function (b) { b.onclick = function () { b.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' }); $$('.mr-tab').forEach(function (x) { x.classList.toggle('is-on', x === b); x.setAttribute('aria-selected', x === b); }); ciz(b.dataset.k); }; });
   railKur(document);
-  ciz('hepsi');
+  /* sekmeler sığmıyorsa sağdaki ok görünür; tıklayınca kayar, sona gelince geri döner */
+  var tw = $('#mr-tw'), tb = $('#mr-tabs');
+  function okDurum() {
+    var tasar = tb.scrollWidth > tb.clientWidth + 2;
+    tw.classList.toggle('tasar', tasar);
+    tw.classList.toggle('son', tasar && tb.scrollLeft + tb.clientWidth >= tb.scrollWidth - 4);
+  }
+  $('#mr-tok').onclick = function () {
+    tb.scrollBy({ left: tw.classList.contains('son') ? -tb.scrollWidth : tb.clientWidth * 0.7, behavior: 'smooth' });
+  };
+  tb.addEventListener('scroll', okDurum); window.addEventListener('resize', okDurum); okDurum();
+  ciz(modlar[0].k);
 })();
 </script>
 </body></html>
