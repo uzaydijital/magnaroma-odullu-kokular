@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tek Koku, Üç Farklı Deneyim</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff}
+.dv{display:block;position:relative;border-radius:24px;overflow:hidden;background:#1a1410;aspect-ratio:1920/850;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dv video,.dv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.dv video{transition:transform .6s ease}
+.dv:hover video{transform:scale(1.015)}
+@media (max-width:700px){.dv{border-radius:14px}}
+</style></head>
+<body>
+<!-- ===== AYAR: tıklanınca gidilecek sayfa ===== -->
+<a class="dv" id="dv" href="https://magnaroma.com.tr/3lu-deneyim-seti-1" target="_top" aria-label="3'lü Deneyim Seti: Alışverişe başla">
+  <img src="deneyim-poster.jpg" alt="Tek koku, üç farklı deneyim: 3'lü Deneyim Seti">
+  <video muted loop playsinline autoplay preload="auto" poster="deneyim-poster.jpg" aria-hidden="true"></video>
+</a>
+<script>var ALAN = 'deneyim-video';</script>
+<script>/* Ortak yardımcılar: fiyat, görsel, kart, iframe yüksekliği */
+var SITE = 'https://magnaroma.com.tr/';
+var WA = '905057728991';
+function fiyat(n) { return '₺ ' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function gorsel(yol, boy) { return yol ? VERI.img + yol.replace('/', '/' + (boy || 540) + '/') : ''; }
+function link(slug) { return SITE + slug; }
+function indirim(p) { return p.o ? Math.round(100 - (100 * p.p) / p.o) : 0; }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function $(s, r) { return (r || document).querySelector(s); }
+function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+function kart(p, ek) {
+  var d = indirim(p);
+  return '<a class="m-card' + (p.st === false ? ' is-out' : '') + '" href="' + link(p.s) + '" target="_top">' +
+    (p.st === false ? '<span class="m-badge m-badge--out">Tükendi</span>' : d ? '<span class="m-badge">%' + d + ' İndirim</span>' : '') +
+    '<div class="m-card__img"><img loading="lazy" src="' + gorsel(p.i) + '" alt="' + esc(p.n) + '"></div>' +
+    '<div class="m-card__body"><div class="m-card__name">' + esc(p.n) + '</div>' + (ek || '') +
+    '<div class="m-price"><b>' + fiyat(p.p) + '</b>' + (p.o ? '<s>' + fiyat(p.o) + '</s>' : '') + '</div></div></a>';
+}
+function waLink(metin) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(metin); }
+var AILE = { aromatik: 'Aromatik', ciceksi: 'Çiçeksi', meyveli: 'Meyveli', oryantal: 'Oryantal', baharatli: 'Baharatlı', gourmand: 'Gourmand', odunsu: 'Odunsu', ferah: 'Ferah' };
+/* Rail okları */
+function railKur(kok) {
+  $$('[data-rail]', kok).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var r = $(btn.getAttribute('data-rail'), kok);
+      r.scrollBy({ left: (btn.hasAttribute('data-geri') ? -1 : 1) * r.clientWidth * 0.8, behavior: 'smooth' });
+    });
+  });
+}
+/* ikas'taki iframe'e yüksekliği bildir */
+(function () {
+  function gonder() {
+    try { parent.postMessage({ tip: 'magnaroma-alan', alan: ALAN, h: Math.ceil(document.documentElement.getBoundingClientRect().height) }, '*'); } catch (e) {}
+  }
+  window.addEventListener('load', gonder);
+  window.addEventListener('resize', gonder);
+  if ('ResizeObserver' in window) new ResizeObserver(gonder).observe(document.documentElement);
+  setInterval(gonder, 1500);
+})();
+
+(function () {
+  var v = document.querySelector('#dv video');
+  /* telefonda küçük, bilgisayarda büyük video */
+  v.src = (window.innerWidth <= 700 ? 'deneyim-960.mp4' : 'deneyim-1920.mp4');
+  v.muted = true;
+  var p = v.play(); if (p && p.catch) p.catch(function () {});
+})();
+</script>
+</body></html>
