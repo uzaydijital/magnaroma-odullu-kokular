@@ -82,12 +82,11 @@ html,body{background:#fff}
 .od{background:#fff;padding:8px 16px 6px}
 .od svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 /* başlık */
-.od-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px 32px;flex-wrap:wrap;margin-bottom:22px}
-.od-head .m-eyebrow svg{width:16px;height:16px;color:var(--orange)}
-.od-head .m-eyebrow::before{display:none}
-.od-head .m-lead{max-width:560px}
-.od-lej{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);max-width:330px}
-.od-lej .od-sira{position:static;flex:none}
+.od-head{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:22px}
+.od-logo{display:block;height:44px;width:auto;margin:0 auto 4px}
+.od-logo-yazi{font:500 22px/1 var(--sans);letter-spacing:.14em;color:var(--navy);margin-bottom:6px}
+.od-head .m-title{margin-top:14px}
+.od-head .m-lead{max-width:560px;margin-left:auto;margin-right:auto}
 /* sıra rozeti */
 .od-sira{position:absolute;top:10px;left:10px;z-index:2;display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 9px 0 7px;border-radius:999px;background:#fff;color:var(--navy);font:800 12.5px/1 var(--sans);box-shadow:0 0 0 1px var(--line)}
 .od-sira svg{width:14px;height:14px;stroke-width:1.8}
@@ -214,7 +213,6 @@ html,body{background:#fff}
 @media (max-width:560px){
  .od{padding:6px 14px 4px}
  .od-head{margin-bottom:16px}
- .od-lej{max-width:none}
  .od-seg button{font-size:13px;padding:10px 2px 11px}
  .od-seg button.is-on::after{left:8%;right:8%}
  .od-cats .m-chip{padding:8px 13px;font-size:13px}
@@ -256,15 +254,12 @@ html,body{background:#fff}
 <body>
 <section class="od m-wrap" id="od">
   <header class="od-head">
-    <div>
-      <span class="m-eyebrow"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.6 13.9 7 22l5-3 5 3-1.6-8.1"/></svg>Fragrantica Ödülleri</span>
-      <h2 class="m-title">Ödüllü kokuların <em>muadilleri</em></h2>
+    <img class="od-logo" src="https://www.fragrantica.com/ndimg/fragrantica-logo-tagline-svg.svg" width="208" height="40" alt="Fragrantica" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;span class=&quot;od-logo-yazi&quot;&gt;FRAGRANTICA&lt;/span&gt;'">
+      <h2 class="m-title">Ödüllü <em>kokular</em></h2>
       <p class="m-lead">Dünyanın en büyük parfüm topluluğu Fragrantica'da oylarla zirveye çıkan kokular, Magnaroma yorumlarıyla.</p>
-    </div>
-    <p class="od-lej"><span class="od-sira is-top"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.6 13.9 7 22l5-3 5 3-1.6-8.1"/></svg>#1</span>Rozetteki numara, ilham alınan kokunun Fragrantica listesindeki gerçek sırasıdır.</p>
   </header>
   <div id="od-govde"></div>
-  <p class="od-not">Sıralamalar Fragrantica topluluk oylamasından alınmıştır. Magnaroma ürünleri bu kokulardan ilham alan özgün muadillerdir; orijinal markalarla herhangi bir bağlantısı yoktur.</p>
+  <p class="od-not">Sıralamalar Fragrantica topluluk oylamasından alınmıştır.</p>
 </section>
 <script>
 /* ===== AYAR =====
@@ -345,7 +340,7 @@ function railKur(kok) {
       '<div class="od-card__b"><div class="od-card__n">' + esc(p.n) + '</div>' + ilham(x[1]) + meta(p) + ucret(p) + '</div></a>';
   }
   function kb(k) {
-    return '<div class="od-kb"><h3>' + k.ad + '</h3><p>' + k.ac + '</p><span class="od-kay">' + OY + k.kaynak + '</span></div>';
+    return '<div class="od-kb"><h3>' + k.ad + '</h3><p>' + k.ac + '</p></div>';
   }
   function gir(el) { el.classList.remove('gir'); void el.offsetWidth; el.classList.add('gir'); }
 
