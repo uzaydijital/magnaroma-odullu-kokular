@@ -3,9 +3,9 @@
 <title>Ödüllü Kokuların Muadilleri</title>
 <style>@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;600;700;800&display=swap');
 :root{
-  --black:#000;--navy:#14213d;--orange:#fca311;
+  --black:#000;--navy:#14213d;--vurgu:#8c2f39;--vurgu-acik:#e9dcc5;--orange:var(--vurgu);
   --navy-2:#1d2d52;--ink:#000;--muted:#5b6272;--line:#e3e6ec;--soft:#f4f5f8;--paper:#fff;
-  --o-soft:rgba(252,163,17,.16);
+  --vurgu-soft:rgba(140,47,57,.1);
   --serif:'DM Serif Display',Georgia,serif;--sans:'Figtree',-apple-system,system-ui,sans-serif;
   --r:16px;
 }
@@ -18,12 +18,12 @@ button{font:inherit;color:inherit}
 img{display:block;max-width:100%}
 .m-wrap{max-width:1200px;margin:0 auto;padding:28px 16px}
 .m-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--navy)}
-.m-eyebrow::before{content:"";width:26px;height:2px;background:var(--orange)}
-.m-dark .m-eyebrow{color:var(--orange)}
+.m-eyebrow::before{display:none}
+.m-dark .m-eyebrow{color:var(--vurgu-acik)}
 .m-title{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4vw,44px);line-height:1.08;margin-top:10px;color:var(--navy)}
-.m-title em{font-style:italic;background:linear-gradient(transparent 62%,rgba(252,163,17,.5) 62%,rgba(252,163,17,.5) 92%,transparent 92%);padding:0 .06em}
+.m-title em{font-style:italic;background:linear-gradient(transparent 62%,rgba(140,47,57,.16) 62%,rgba(140,47,57,.16) 92%,transparent 92%);padding:0 .06em}
 .m-dark .m-title{color:#fff}
-.m-dark .m-title em{background:none;color:var(--orange)}
+.m-dark .m-title em{background:none;color:var(--vurgu-acik)}
 .m-lead{color:var(--muted);font-size:15px;margin-top:8px;max-width:620px}
 .m-dark .m-lead{color:rgba(255,255,255,.72)}
 .m-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
@@ -32,7 +32,7 @@ img{display:block;max-width:100%}
 .m-btn:hover{transform:translateY(-1px)}
 .m-btn--navy{background:var(--navy);color:#fff}
 .m-btn--navy:hover{background:#000}
-.m-btn--orange{background:var(--orange);color:var(--navy)}
+.m-btn--orange{background:var(--vurgu-acik);color:var(--navy)}
 .m-btn--ghost{border-color:var(--line);background:#fff;color:var(--navy)}
 .m-dark .m-btn--ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
 .m-btn[disabled],.m-btn.is-off{opacity:.45;pointer-events:none}
@@ -41,7 +41,7 @@ img{display:block;max-width:100%}
 .m-chip:hover{border-color:var(--navy)}
 .m-chip.is-on{background:var(--navy);border-color:var(--navy);color:#fff}
 .m-dark .m-chip{background:transparent;color:#fff;border-color:rgba(255,255,255,.25)}
-.m-dark .m-chip.is-on{background:var(--orange);border-color:var(--orange);color:var(--navy)}
+.m-dark .m-chip.is-on{background:var(--vurgu-acik);border-color:var(--vurgu-acik);color:var(--navy)}
 /* ürün kartı */
 .m-card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s}
 .m-card:hover{transform:translateY(-3px);box-shadow:0 18px 40px -28px rgba(20,33,61,.55)}
@@ -54,7 +54,7 @@ img{display:block;max-width:100%}
 .m-price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
 .m-price b{font-size:16px;font-weight:800;color:var(--navy)}
 .m-price s{font-size:13px;color:#9aa1ad}
-.m-badge{position:absolute;top:10px;left:10px;z-index:2;background:var(--orange);color:var(--navy);font-weight:800;font-size:12px;padding:5px 9px;border-radius:8px}
+.m-badge{position:absolute;top:10px;left:10px;z-index:2;background:var(--vurgu);color:#fff;font-weight:800;font-size:12px;padding:5px 9px;border-radius:8px}
 .m-badge--out{background:var(--navy);color:#fff}
 .m-card.is-out .m-card__img img{opacity:.55;filter:grayscale(.4)}
 /* yatay kaydırma */
@@ -90,10 +90,10 @@ html,body{background:#fff}
 /* sıra rozeti */
 .od-sira{position:absolute;top:10px;left:10px;z-index:2;display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 9px 0 7px;border-radius:999px;background:#fff;color:var(--navy);font:800 12.5px/1 var(--sans);box-shadow:0 0 0 1px var(--line)}
 .od-sira svg{width:14px;height:14px;stroke-width:1.8}
-.od-sira.is-top{background:var(--orange);box-shadow:none}
+.od-sira.is-top{background:var(--vurgu);color:#fff;box-shadow:none}
 /* yıldız / ilham / meta */
 .od-puan{display:inline-flex;align-items:center;gap:3px;font-weight:700;color:var(--navy)}
-.od-puan svg{width:12px;height:12px;fill:var(--orange);stroke:none}
+.od-puan svg{width:12px;height:12px;fill:var(--vurgu);stroke:none}
 .od-puan small{font-weight:500;color:var(--muted);font-size:inherit}
 .od-ilham{display:block;font-size:12.5px;color:var(--muted);line-height:1.3}
 .od-ilham b{font-weight:600;color:#2b3346}
@@ -112,13 +112,13 @@ html,body{background:#fff}
 .od-seg button{border:0;background:none;padding:12px 6px 13px;font:700 15px/1.2 var(--sans);color:var(--muted);cursor:pointer;position:relative}
 .od-seg button:hover{color:var(--navy)}
 .od-seg button.is-on{color:var(--navy)}
-.od-seg button.is-on::after{content:"";position:absolute;left:18%;right:18%;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--orange)}
+.od-seg button.is-on::after{content:"";position:absolute;left:18%;right:18%;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--vurgu)}
 .od-cats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .od-kb{text-align:center;margin-bottom:20px}
 .od-kb h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,3vw,32px);color:var(--navy);line-height:1.15}
 .od-kb p{color:var(--muted);font-size:14.5px;margin-top:4px}
 .od-kay{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);margin-top:10px}
-.od-kay svg{width:14px;height:14px;color:var(--orange)}
+.od-kay svg{width:14px;height:14px;color:var(--vurgu)}
 .od-not{font-size:12px;color:#8a909c;text-align:center;margin:26px auto 0;max-width:720px;line-height:1.55}
 .gir>*{animation:odGir .45s cubic-bezier(.2,.8,.2,1) both}
 .gir>*:nth-child(2){animation-delay:.05s}.gir>*:nth-child(3){animation-delay:.1s}.gir>*:nth-child(4){animation-delay:.15s}.gir>*:nth-child(5){animation-delay:.2s}
@@ -135,7 +135,7 @@ html,body{background:#fff}
 .od-plinth{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--navy);color:#fff;border-radius:0 0 12px 12px}
 .od-plinth b{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1}
 .od-plinth small{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
-.od-pk.y1 .od-plinth{height:108px;background:var(--orange);color:var(--navy)}
+.od-pk.y1 .od-plinth{height:108px;background:var(--vurgu);color:#fff}
 .od-pk.y2 .od-plinth{height:78px}
 .od-pk.y3 .od-plinth{height:56px;background:#2d3c5f}
 .od-pod--3 .y1{order:2}.od-pod--3 .y2{order:1}.od-pod--3 .y3{order:3}
@@ -156,14 +156,14 @@ html,body{background:#fff}
 .od-side button span{font-size:12px;font-weight:700;color:var(--muted)}
 .od-side button:hover{background:var(--soft)}
 .od-side button.is-on{background:var(--navy);color:#fff}
-.od-side button.is-on span{color:var(--orange)}
+.od-side button.is-on span{color:var(--vurgu)}
 .od-b .od-kb{text-align:left;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:4px}
 .od-b .od-nav{display:none}
 .od-row{display:grid;grid-template-columns:64px 76px minmax(0,1fr) auto;align-items:center;gap:18px;padding:14px 6px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);transition:background .15s}
 .od-row:hover{background:#fafaf8}
 .od-no{font-family:var(--serif);font-size:40px;line-height:1;color:#c3c8d2;text-align:center}
 .od-no small{display:block;font:700 9.5px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#a3a9b4;margin-top:4px}
-.od-row.is-top .od-no{color:var(--orange)}
+.od-row.is-top .od-no{color:var(--vurgu)}
 .od-th{width:76px;height:92px;border-radius:12px;overflow:hidden;background:var(--soft)}
 .od-th img{width:100%;height:100%;object-fit:cover}
 .od-rm{display:flex;flex-direction:column;gap:4px;min-width:0}
@@ -179,7 +179,7 @@ html,body{background:#fff}
 .od-stat{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:36px}
 .od-stat div{display:flex;align-items:center;gap:14px;padding:18px 20px}
 .od-stat div+div{border-left:1px solid var(--line)}
-.od-stat svg{width:30px;height:30px;color:var(--orange);flex:none;stroke-width:1.4}
+.od-stat svg{width:30px;height:30px;color:var(--vurgu);flex:none;stroke-width:1.4}
 .od-stat b{display:block;font-family:var(--serif);font-weight:400;font-size:30px;line-height:1;color:var(--navy)}
 .od-stat span{display:block;font-size:13px;line-height:1.35;color:var(--muted);margin-top:4px}
 .od-sec{margin-bottom:38px}
@@ -196,8 +196,8 @@ html,body{background:#fff}
 .od-rz{list-style:none;margin:4px 0 2px;padding:0;display:flex;flex-direction:column;gap:5px}
 .od-rz li{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;line-height:1.3;color:#2b3346}
 .od-rz b{flex:none;min-width:30px;text-align:center;font-size:11.5px;font-weight:800;padding:2px 0;border-radius:6px;background:var(--soft);color:var(--navy)}
-.od-rz b.is-top{background:var(--orange)}
-.od-sayi{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
+.od-rz b.is-top{background:var(--vurgu);color:#fff}
+.od-sayi{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--vurgu)}
 
 @media (max-width:980px){
  .od-c .m-rail{grid-auto-columns:calc((100% - 32px)/3.2)}
@@ -378,7 +378,7 @@ function railKur(kok) {
           '<div class="od-card__b"><div class="od-card__n">' + esc(p.n) + '</div>' + ilham(x[1]) + meta(p) + ucret(p) + '<span class="od-git">Ürünü incele ' + OK + '</span></div></div>' +
           '<div class="od-plinth"><b>#' + x[0] + '</b><small>Fragrantica</small></div></a>';
       }).join('') + '</div>';
-      var alt = kalan.length ? '<div class="od-alth">Listenin devamı</div><div class="od-alt">' + kalan.map(kart).join('') + '</div>' : '';
+      var alt = kalan.length ? '<div class="od-alt">' + kalan.map(kart).join('') + '</div>' : '';
       $('#od-a').innerHTML = kb(k) + pod + alt;
       gir($('.od-pod'));
     }

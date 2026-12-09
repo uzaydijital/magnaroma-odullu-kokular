@@ -3,9 +3,9 @@
 <title>Magnaroma Vitrin</title>
 <style>@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;600;700;800&display=swap');
 :root{
-  --black:#000;--navy:#14213d;--orange:#fca311;
+  --black:#000;--navy:#14213d;--vurgu:#8c2f39;--vurgu-acik:#e9dcc5;--orange:var(--vurgu);
   --navy-2:#1d2d52;--ink:#000;--muted:#5b6272;--line:#e3e6ec;--soft:#f4f5f8;--paper:#fff;
-  --o-soft:rgba(252,163,17,.16);
+  --vurgu-soft:rgba(140,47,57,.1);
   --serif:'DM Serif Display',Georgia,serif;--sans:'Figtree',-apple-system,system-ui,sans-serif;
   --r:16px;
 }
@@ -18,12 +18,12 @@ button{font:inherit;color:inherit}
 img{display:block;max-width:100%}
 .m-wrap{max-width:1200px;margin:0 auto;padding:28px 16px}
 .m-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--navy)}
-.m-eyebrow::before{content:"";width:26px;height:2px;background:var(--orange)}
-.m-dark .m-eyebrow{color:var(--orange)}
+.m-eyebrow::before{display:none}
+.m-dark .m-eyebrow{color:var(--vurgu-acik)}
 .m-title{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4vw,44px);line-height:1.08;margin-top:10px;color:var(--navy)}
-.m-title em{font-style:italic;background:linear-gradient(transparent 62%,rgba(252,163,17,.5) 62%,rgba(252,163,17,.5) 92%,transparent 92%);padding:0 .06em}
+.m-title em{font-style:italic;background:linear-gradient(transparent 62%,rgba(140,47,57,.16) 62%,rgba(140,47,57,.16) 92%,transparent 92%);padding:0 .06em}
 .m-dark .m-title{color:#fff}
-.m-dark .m-title em{background:none;color:var(--orange)}
+.m-dark .m-title em{background:none;color:var(--vurgu-acik)}
 .m-lead{color:var(--muted);font-size:15px;margin-top:8px;max-width:620px}
 .m-dark .m-lead{color:rgba(255,255,255,.72)}
 .m-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
@@ -32,7 +32,7 @@ img{display:block;max-width:100%}
 .m-btn:hover{transform:translateY(-1px)}
 .m-btn--navy{background:var(--navy);color:#fff}
 .m-btn--navy:hover{background:#000}
-.m-btn--orange{background:var(--orange);color:var(--navy)}
+.m-btn--orange{background:var(--vurgu-acik);color:var(--navy)}
 .m-btn--ghost{border-color:var(--line);background:#fff;color:var(--navy)}
 .m-dark .m-btn--ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
 .m-btn[disabled],.m-btn.is-off{opacity:.45;pointer-events:none}
@@ -41,7 +41,7 @@ img{display:block;max-width:100%}
 .m-chip:hover{border-color:var(--navy)}
 .m-chip.is-on{background:var(--navy);border-color:var(--navy);color:#fff}
 .m-dark .m-chip{background:transparent;color:#fff;border-color:rgba(255,255,255,.25)}
-.m-dark .m-chip.is-on{background:var(--orange);border-color:var(--orange);color:var(--navy)}
+.m-dark .m-chip.is-on{background:var(--vurgu-acik);border-color:var(--vurgu-acik);color:var(--navy)}
 /* ürün kartı */
 .m-card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s}
 .m-card:hover{transform:translateY(-3px);box-shadow:0 18px 40px -28px rgba(20,33,61,.55)}
@@ -54,7 +54,7 @@ img{display:block;max-width:100%}
 .m-price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
 .m-price b{font-size:16px;font-weight:800;color:var(--navy)}
 .m-price s{font-size:13px;color:#9aa1ad}
-.m-badge{position:absolute;top:10px;left:10px;z-index:2;background:var(--orange);color:var(--navy);font-weight:800;font-size:12px;padding:5px 9px;border-radius:8px}
+.m-badge{position:absolute;top:10px;left:10px;z-index:2;background:var(--vurgu);color:#fff;font-weight:800;font-size:12px;padding:5px 9px;border-radius:8px}
 .m-badge--out{background:var(--navy);color:#fff}
 .m-card.is-out .m-card__img img{opacity:.55;filter:grayscale(.4)}
 /* yatay kaydırma */
@@ -85,10 +85,11 @@ img{display:block;max-width:100%}
   --navy-2:#16503c;
   --red:#b3192b;       /* yılbaşı kırmızısı */
   --red-2:#8e1120;
-  --orange:#fca311;    /* altın vurgu */
+  --vurgu:#b3192b;     /* açık zeminde vurgu: yılbaşı kırmızısı */
+  --vurgu-acik:#e9dcc5; /* koyu zeminde vurgu: şampanya */
   --soft:#f7f1e8;      /* krem */
   --line:#eadfce;
-  --o-soft:rgba(252,163,17,.18);
+  --vurgu-soft:rgba(179,25,43,.1);
 }
 /* koyu alanlarda kar taneleri */
 .m-dark,.yb-kar{
@@ -106,13 +107,11 @@ img{display:block;max-width:100%}
 /* indirim rozeti kırmızı, başlık vurgusu altın */
 .m-badge{background:var(--red);color:#fff}
 .m-badge--out{background:#000}
-.m-title em{background:linear-gradient(transparent 62%,rgba(252,163,17,.45) 62%,rgba(252,163,17,.45) 92%,transparent 92%)}
+.m-title em{background:linear-gradient(transparent 62%,rgba(179,25,43,.14) 62%,rgba(179,25,43,.14) 92%,transparent 92%)}
 .m-chip.is-on{background:var(--red);border-color:var(--red);color:#fff}
 .m-chip:hover{border-color:var(--red)}
 .m-btn--navy:hover{background:var(--red)}
 .m-card:hover{box-shadow:0 18px 40px -28px rgba(15,59,44,.6)}
-.m-eyebrow::before{background:var(--red)}
-.m-dark .m-eyebrow::before{background:var(--orange)}
 .m-arrow:hover{border-color:var(--red);color:var(--red)}
 
 html,body{background:transparent}
@@ -126,7 +125,7 @@ html,body{background:transparent}
 .vt .m-card__img{position:relative}
 .vt .m-card__meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:1.35}
 .vt .m-card__meta i{font-style:normal;font-size:10.5px;font-weight:800;background:var(--navy);color:#fff;border-radius:5px;padding:2px 6px;flex:none}
-.vt .m-card__meta svg{width:12px;height:12px;fill:var(--orange);stroke:none;flex:none}
+.vt .m-card__meta svg{width:12px;height:12px;fill:var(--vurgu);stroke:none;flex:none}
 .vt-his{font-size:12.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
 #vt-rail>*{animation:vtGir .5s cubic-bezier(.2,.8,.2,1) both}
 #vt-rail>*:nth-child(2){animation-delay:.06s}#vt-rail>*:nth-child(3){animation-delay:.12s}#vt-rail>*:nth-child(4){animation-delay:.18s}#vt-rail>*:nth-child(5){animation-delay:.24s}
@@ -139,15 +138,15 @@ html,body{background:transparent}
 .vt-gun li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
 .vt-gun li:first-child{align-items:flex-start;text-align:left}
 .vt-gun li:last-child{align-items:flex-end;text-align:right}
-.vt-gun .nk{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--orange);margin:6px 0 4px}
-.vt-gun li:nth-child(2) .nk{border-color:#e98a1c}.vt-gun li:nth-child(3) .nk{border-color:var(--red)}.vt-gun li:last-child .nk{border-color:var(--navy)}
+.vt-gun .nk{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #cbb48f;margin:6px 0 4px}
+.vt-gun li:nth-child(2) .nk{border-color:#b07a7f}.vt-gun li:nth-child(3) .nk{border-color:var(--red)}.vt-gun li:last-child .nk{border-color:var(--navy)}
 .vt-gun b{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1;color:var(--navy)}
 .vt-gun small{font-size:12.5px;color:var(--muted);font-weight:600}
 .vt-gun small .k{display:none}
 .vt-gun .bo{display:block;width:20px;height:20px}
 .vt-gun svg{display:block;width:20px;height:20px;fill:none;stroke:var(--navy);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.vt-cizgi{position:absolute;left:29px;right:29px;top:61px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--orange),#e98a1c 35%,var(--red) 68%,var(--navy))}
-.vt-cizgi::after{content:"";position:absolute;top:50%;left:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:radial-gradient(circle,#fff 0 3px,rgba(252,163,17,.9) 4px,rgba(252,163,17,0) 11px);animation:vtYol 7s ease-in-out infinite}
+.vt-cizgi{position:absolute;left:29px;right:29px;top:61px;height:4px;border-radius:4px;background:linear-gradient(90deg,#cbb48f,#b07a7f 35%,var(--red) 68%,var(--navy))}
+.vt-cizgi::after{content:"";position:absolute;top:50%;left:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:radial-gradient(circle,#fff 0 3px,rgba(176,122,127,.9) 4px,rgba(176,122,127,0) 11px);animation:vtYol 7s ease-in-out infinite}
 @keyframes vtYol{0%{left:0;opacity:0}8%{opacity:1}85%{left:100%;opacity:1}100%{left:100%;opacity:0}}
 .vt-gun .not{position:relative;z-index:1;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted);text-align:center}
 .vt-gun .not b{font-family:var(--sans);font-size:13px;font-weight:700;color:var(--navy)}
@@ -159,15 +158,13 @@ html,body{background:transparent}
   background-size:90px 90px,55px 55px;background-position:0 0,27px 33px;animation:vtKar 14s linear infinite}
 .vt--kis::after{background-size:140px 140px,70px 70px;background-position:40px 10px,5px 50px;opacity:.6;animation-duration:22s}
 @keyframes vtKar{to{transform:translateY(60px)}}
-.vt--kis .m-eyebrow{color:var(--orange)}
-.vt--kis .m-eyebrow::before{background:var(--orange)}
 .vt--kis .m-title{color:#fff}
-.vt--kis .m-title em{background:none;color:var(--orange)}
+.vt--kis .m-title em{background:none;color:var(--vurgu-acik)}
 .vt--kis .m-lead{color:rgba(255,255,255,.75)}
 .vt--kis .vt-ust p{color:rgba(255,255,255,.7)}
 .vt-nota{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;max-width:480px}
 .vt-nota span{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:600;color:#fff}
-.vt-nota span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--orange)}
+.vt-nota span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--vurgu)}
 .vt--kis .m-arrow{background:transparent;border-color:rgba(255,255,255,.3);color:#fff}
 .vt--kis .m-card{border-color:transparent}
 .vt--kis .m-btn--ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
@@ -184,7 +181,7 @@ html,body{background:transparent}
 .vt-puan{display:flex;align-items:center;gap:16px;background:#fff;border-radius:18px;padding:14px 20px;border:1px solid rgba(179,25,43,.15)}
 .vt-puan b{font-family:var(--serif);font-weight:400;font-size:46px;line-height:1;color:var(--red)}
 .vt-puan .yz{display:flex;gap:2px}
-.vt-puan .yz svg{width:16px;height:16px;fill:var(--orange)}
+.vt-puan .yz svg{width:16px;height:16px;fill:var(--vurgu)}
 .vt-puan small{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-top:3px}
 .vt-no{position:absolute;left:10px;bottom:8px;z-index:2;font-family:var(--serif);font-size:44px;line-height:1;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.45)}
 .vt--iltifat .m-btn--navy{background:var(--red)}
@@ -330,7 +327,7 @@ function railKur(kok) {
   var vt = $('#vt');
   vt.className = 'vt vt--' + L + (L === 'kis' ? '' : ' yb-serit');
   vt.innerHTML =
-    '<div class="vt-head"><div><span class="m-eyebrow">' + A.eyebrow + '</span><h2 class="m-title">' + A.baslik + '</h2><p class="m-lead">' + A.lead + '</p></div>' + yan + '</div>' +
+    '<div class="vt-head"><div><h2 class="m-title">' + A.baslik + '</h2><p class="m-lead">' + A.lead + '</p></div>' + yan + '</div>' +
     ust +
     '<div class="vt-ust"><p>' + l.length + ' koku</p>' +
     '<div class="m-rail-nav"><button class="m-arrow" data-rail="#vt-rail" data-geri aria-label="Geri">←</button><button class="m-arrow" data-rail="#vt-rail" aria-label="İleri">→</button></div></div>' +

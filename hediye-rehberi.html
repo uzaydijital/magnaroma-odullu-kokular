@@ -3,9 +3,9 @@
 <title>Yılbaşı Hediye Rehberi · Magnaroma</title>
 <style>@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;600;700;800&display=swap');
 :root{
-  --black:#000;--navy:#14213d;--orange:#fca311;
+  --black:#000;--navy:#14213d;--vurgu:#8c2f39;--vurgu-acik:#e9dcc5;--orange:var(--vurgu);
   --navy-2:#1d2d52;--ink:#000;--muted:#5b6272;--line:#e3e6ec;--soft:#f4f5f8;--paper:#fff;
-  --o-soft:rgba(252,163,17,.16);
+  --vurgu-soft:rgba(140,47,57,.1);
   --serif:'DM Serif Display',Georgia,serif;--sans:'Figtree',-apple-system,system-ui,sans-serif;
   --r:16px;
 }
@@ -18,12 +18,12 @@ button{font:inherit;color:inherit}
 img{display:block;max-width:100%}
 .m-wrap{max-width:1200px;margin:0 auto;padding:28px 16px}
 .m-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--navy)}
-.m-eyebrow::before{content:"";width:26px;height:2px;background:var(--orange)}
-.m-dark .m-eyebrow{color:var(--orange)}
+.m-eyebrow::before{display:none}
+.m-dark .m-eyebrow{color:var(--vurgu-acik)}
 .m-title{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4vw,44px);line-height:1.08;margin-top:10px;color:var(--navy)}
-.m-title em{font-style:italic;background:linear-gradient(transparent 62%,rgba(252,163,17,.5) 62%,rgba(252,163,17,.5) 92%,transparent 92%);padding:0 .06em}
+.m-title em{font-style:italic;background:linear-gradient(transparent 62%,rgba(140,47,57,.16) 62%,rgba(140,47,57,.16) 92%,transparent 92%);padding:0 .06em}
 .m-dark .m-title{color:#fff}
-.m-dark .m-title em{background:none;color:var(--orange)}
+.m-dark .m-title em{background:none;color:var(--vurgu-acik)}
 .m-lead{color:var(--muted);font-size:15px;margin-top:8px;max-width:620px}
 .m-dark .m-lead{color:rgba(255,255,255,.72)}
 .m-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
@@ -32,7 +32,7 @@ img{display:block;max-width:100%}
 .m-btn:hover{transform:translateY(-1px)}
 .m-btn--navy{background:var(--navy);color:#fff}
 .m-btn--navy:hover{background:#000}
-.m-btn--orange{background:var(--orange);color:var(--navy)}
+.m-btn--orange{background:var(--vurgu-acik);color:var(--navy)}
 .m-btn--ghost{border-color:var(--line);background:#fff;color:var(--navy)}
 .m-dark .m-btn--ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
 .m-btn[disabled],.m-btn.is-off{opacity:.45;pointer-events:none}
@@ -41,7 +41,7 @@ img{display:block;max-width:100%}
 .m-chip:hover{border-color:var(--navy)}
 .m-chip.is-on{background:var(--navy);border-color:var(--navy);color:#fff}
 .m-dark .m-chip{background:transparent;color:#fff;border-color:rgba(255,255,255,.25)}
-.m-dark .m-chip.is-on{background:var(--orange);border-color:var(--orange);color:var(--navy)}
+.m-dark .m-chip.is-on{background:var(--vurgu-acik);border-color:var(--vurgu-acik);color:var(--navy)}
 /* ürün kartı */
 .m-card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s}
 .m-card:hover{transform:translateY(-3px);box-shadow:0 18px 40px -28px rgba(20,33,61,.55)}
@@ -54,7 +54,7 @@ img{display:block;max-width:100%}
 .m-price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
 .m-price b{font-size:16px;font-weight:800;color:var(--navy)}
 .m-price s{font-size:13px;color:#9aa1ad}
-.m-badge{position:absolute;top:10px;left:10px;z-index:2;background:var(--orange);color:var(--navy);font-weight:800;font-size:12px;padding:5px 9px;border-radius:8px}
+.m-badge{position:absolute;top:10px;left:10px;z-index:2;background:var(--vurgu);color:#fff;font-weight:800;font-size:12px;padding:5px 9px;border-radius:8px}
 .m-badge--out{background:var(--navy);color:#fff}
 .m-card.is-out .m-card__img img{opacity:.55;filter:grayscale(.4)}
 /* yatay kaydırma */
@@ -85,10 +85,11 @@ img{display:block;max-width:100%}
   --navy-2:#16503c;
   --red:#b3192b;       /* yılbaşı kırmızısı */
   --red-2:#8e1120;
-  --orange:#fca311;    /* altın vurgu */
+  --vurgu:#b3192b;     /* açık zeminde vurgu: yılbaşı kırmızısı */
+  --vurgu-acik:#e9dcc5; /* koyu zeminde vurgu: şampanya */
   --soft:#f7f1e8;      /* krem */
   --line:#eadfce;
-  --o-soft:rgba(252,163,17,.18);
+  --vurgu-soft:rgba(179,25,43,.1);
 }
 /* koyu alanlarda kar taneleri */
 .m-dark,.yb-kar{
@@ -106,13 +107,11 @@ img{display:block;max-width:100%}
 /* indirim rozeti kırmızı, başlık vurgusu altın */
 .m-badge{background:var(--red);color:#fff}
 .m-badge--out{background:#000}
-.m-title em{background:linear-gradient(transparent 62%,rgba(252,163,17,.45) 62%,rgba(252,163,17,.45) 92%,transparent 92%)}
+.m-title em{background:linear-gradient(transparent 62%,rgba(179,25,43,.14) 62%,rgba(179,25,43,.14) 92%,transparent 92%)}
 .m-chip.is-on{background:var(--red);border-color:var(--red);color:#fff}
 .m-chip:hover{border-color:var(--red)}
 .m-btn--navy:hover{background:var(--red)}
 .m-card:hover{box-shadow:0 18px 40px -28px rgba(15,59,44,.6)}
-.m-eyebrow::before{background:var(--red)}
-.m-dark .m-eyebrow::before{background:var(--orange)}
 .m-arrow:hover{border-color:var(--red);color:var(--red)}
 
 .hg{border-radius:24px;overflow:hidden;color:#fff}
@@ -124,11 +123,11 @@ img{display:block;max-width:100%}
 .hg-adim{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:start;padding:14px 0;border-top:1px solid rgba(255,255,255,.1)}
 .hg-adim:first-child{border-top:0}
 .hg-adim[hidden]{display:none}
-.hg-lbl{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);padding-top:10px}
+.hg-lbl{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--vurgu-acik);padding-top:10px}
 .hg-lbl small{display:block;font-size:11px;letter-spacing:0;text-transform:none;font-weight:500;color:rgba(255,255,255,.6);margin-top:3px}
 .hg-sec{display:flex;flex-wrap:wrap;gap:8px}
 .hg-sec button{border:1px solid rgba(255,255,255,.22);background:transparent;border-radius:14px;padding:10px 14px;cursor:pointer;font:700 14.5px var(--sans);color:#fff;text-align:left;transition:all .15s;line-height:1.2}
-.hg-sec button:hover{border-color:var(--orange)}
+.hg-sec button:hover{border-color:var(--vurgu-acik)}
 .hg-sec button small{display:block;font-weight:500;font-size:12px;color:rgba(255,255,255,.7);margin-top:2px}
 .hg-sec button.is-on{background:var(--red);border-color:var(--red)}
 .hg-sec button.is-on small{color:rgba(255,255,255,.88)}
@@ -158,7 +157,6 @@ img{display:block;max-width:100%}
   <div class="m-wrap">
     <div class="hg-top">
       <div>
-        <span class="m-eyebrow">Yılbaşı hediye rehberi</span>
         <h2 class="m-title">Ona en çok yakışacak <em>kokuyu</em> bulalım</h2>
         <p class="m-lead">Kime alacağını, yaşını, tarzını ve bütçeni seç; en uygun hediyeleri sana sıralayalım.</p>
       </div>

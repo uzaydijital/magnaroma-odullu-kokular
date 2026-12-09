@@ -3,9 +3,9 @@
 <title>Bu Havada Ne Sıksam? · Magnaroma</title>
 <style>@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;600;700;800&display=swap');
 :root{
-  --black:#000;--navy:#14213d;--orange:#fca311;
+  --black:#000;--navy:#14213d;--vurgu:#8c2f39;--vurgu-acik:#e9dcc5;--orange:var(--vurgu);
   --navy-2:#1d2d52;--ink:#000;--muted:#5b6272;--line:#e3e6ec;--soft:#f4f5f8;--paper:#fff;
-  --o-soft:rgba(252,163,17,.16);
+  --vurgu-soft:rgba(140,47,57,.1);
   --serif:'DM Serif Display',Georgia,serif;--sans:'Figtree',-apple-system,system-ui,sans-serif;
   --r:16px;
 }
@@ -18,12 +18,12 @@ button{font:inherit;color:inherit}
 img{display:block;max-width:100%}
 .m-wrap{max-width:1200px;margin:0 auto;padding:28px 16px}
 .m-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--navy)}
-.m-eyebrow::before{content:"";width:26px;height:2px;background:var(--orange)}
-.m-dark .m-eyebrow{color:var(--orange)}
+.m-eyebrow::before{display:none}
+.m-dark .m-eyebrow{color:var(--vurgu-acik)}
 .m-title{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4vw,44px);line-height:1.08;margin-top:10px;color:var(--navy)}
-.m-title em{font-style:italic;background:linear-gradient(transparent 62%,rgba(252,163,17,.5) 62%,rgba(252,163,17,.5) 92%,transparent 92%);padding:0 .06em}
+.m-title em{font-style:italic;background:linear-gradient(transparent 62%,rgba(140,47,57,.16) 62%,rgba(140,47,57,.16) 92%,transparent 92%);padding:0 .06em}
 .m-dark .m-title{color:#fff}
-.m-dark .m-title em{background:none;color:var(--orange)}
+.m-dark .m-title em{background:none;color:var(--vurgu-acik)}
 .m-lead{color:var(--muted);font-size:15px;margin-top:8px;max-width:620px}
 .m-dark .m-lead{color:rgba(255,255,255,.72)}
 .m-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
@@ -32,7 +32,7 @@ img{display:block;max-width:100%}
 .m-btn:hover{transform:translateY(-1px)}
 .m-btn--navy{background:var(--navy);color:#fff}
 .m-btn--navy:hover{background:#000}
-.m-btn--orange{background:var(--orange);color:var(--navy)}
+.m-btn--orange{background:var(--vurgu-acik);color:var(--navy)}
 .m-btn--ghost{border-color:var(--line);background:#fff;color:var(--navy)}
 .m-dark .m-btn--ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
 .m-btn[disabled],.m-btn.is-off{opacity:.45;pointer-events:none}
@@ -41,7 +41,7 @@ img{display:block;max-width:100%}
 .m-chip:hover{border-color:var(--navy)}
 .m-chip.is-on{background:var(--navy);border-color:var(--navy);color:#fff}
 .m-dark .m-chip{background:transparent;color:#fff;border-color:rgba(255,255,255,.25)}
-.m-dark .m-chip.is-on{background:var(--orange);border-color:var(--orange);color:var(--navy)}
+.m-dark .m-chip.is-on{background:var(--vurgu-acik);border-color:var(--vurgu-acik);color:var(--navy)}
 /* ürün kartı */
 .m-card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s}
 .m-card:hover{transform:translateY(-3px);box-shadow:0 18px 40px -28px rgba(20,33,61,.55)}
@@ -54,7 +54,7 @@ img{display:block;max-width:100%}
 .m-price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
 .m-price b{font-size:16px;font-weight:800;color:var(--navy)}
 .m-price s{font-size:13px;color:#9aa1ad}
-.m-badge{position:absolute;top:10px;left:10px;z-index:2;background:var(--orange);color:var(--navy);font-weight:800;font-size:12px;padding:5px 9px;border-radius:8px}
+.m-badge{position:absolute;top:10px;left:10px;z-index:2;background:var(--vurgu);color:#fff;font-weight:800;font-size:12px;padding:5px 9px;border-radius:8px}
 .m-badge--out{background:var(--navy);color:#fff}
 .m-card.is-out .m-card__img img{opacity:.55;filter:grayscale(.4)}
 /* yatay kaydırma */
@@ -83,16 +83,15 @@ img{display:block;max-width:100%}
 .bn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,14,30,.55),rgba(8,14,30,.18) 55%,rgba(8,14,30,0))}
 .bn-in{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:center;padding:40px 40px 36px}
 .bn .m-eyebrow{color:#fff}
-.bn .m-eyebrow::before{background:var(--orange)}
 .bn-t{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.2vw,50px);line-height:1.05;margin-top:12px;text-shadow:0 2px 18px rgba(0,0,0,.25)}
-.bn-t em{color:var(--orange);font-style:italic}
+.bn-t em{color:var(--vurgu-acik);font-style:italic}
 .bn-derece{display:flex;align-items:baseline;gap:12px;margin-top:18px}
 .bn-derece b{font-family:var(--serif);font-weight:400;font-size:clamp(64px,9vw,104px);line-height:.9;text-shadow:0 4px 30px rgba(0,0,0,.25);font-variant-numeric:tabular-nums}
 .bn-derece span{font-size:16px;font-weight:600;opacity:.92;max-width:210px;line-height:1.35}
 .bn-kay{margin-top:22px;max-width:440px}
 .bn-kay label{display:flex;justify-content:space-between;font-size:13px;font-weight:700;letter-spacing:.04em;margin-bottom:8px}
 .bn-kay label small{font-weight:500;opacity:.8;letter-spacing:0}
-.bn-kay input{width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:9px;background:linear-gradient(90deg,#9cc4ef,#f2f2f2 45%,#fca311 70%,#e2572b);outline:none;cursor:pointer}
+.bn-kay input{width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:9px;background:linear-gradient(90deg,#9cc4ef,#f2f2f2 45%,#d9a3a8 70%,#8c2f39);outline:none;cursor:pointer}
 .bn-kay input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--navy);box-shadow:0 2px 10px rgba(0,0,0,.3)}
 .bn-kay input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--navy)}
 .bn-uc{display:flex;justify-content:space-between;font-size:12px;opacity:.85;margin-top:6px}
@@ -103,7 +102,7 @@ img{display:block;max-width:100%}
 .bn-kart{background:#fff;color:var(--ink);border-radius:20px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.25);display:grid;grid-template-columns:44% 1fr;gap:16px;align-items:center}
 .bn-kart .im{aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--soft)}
 .bn-kart .im img{width:100%;height:100%;object-fit:cover;transition:opacity .25s}
-.bn-kart small{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#b06f00}
+.bn-kart small{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--vurgu)}
 .bn-kart h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.05;color:var(--navy);margin-top:4px}
 .bn-kart p{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.4}
 .bn-aile{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -117,7 +116,6 @@ img{display:block;max-width:100%}
 .bn-sec-l{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin:18px 0 8px}
 .bn-sec-l+.bn-yer{margin-top:0}
 .bn-dh{font-size:13px;font-weight:700;margin:16px 0 8px;display:flex;align-items:center;gap:8px}
-.bn-dh::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.35)}
 .bn-diger{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .bn-diger button{display:flex;flex-direction:column;text-align:left;background:#fff;color:var(--ink);border:0;border-radius:14px;padding:0;overflow:hidden;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.18);transition:transform .15s,box-shadow .15s;font:inherit}
 .bn-diger button:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(0,0,0,.25)}
@@ -157,7 +155,6 @@ img{display:block;max-width:100%}
   <canvas id="gok" aria-hidden="true"></canvas>
   <div class="bn-in">
     <div>
-      <span class="m-eyebrow">Bu havada ne sıksam?</span>
       <h2 class="bn-t" id="bnt">Havaya göre <em>kokun</em> hazır</h2>
       <div class="bn-derece"><b id="drc">--°</b><span id="dac">Havaya bakıyoruz</span></div>
       <div class="bn-kay">
@@ -293,9 +290,9 @@ function railKur(kok) {
   }
   var SAHNE = {
     sicak: function (t) {
-      gok('#f7b23b', '#f08a2c', '#d9512a');
+      gok('#1f74c4', '#4aa2e0', '#bfe2f6');
       var R = Math.max(54, Math.min(W, H) * .14), sx = W - R * .45, sy = R * .45;
-      var hl = x.createRadialGradient(sx, sy, R * .4, sx, sy, R * 5); hl.addColorStop(0, 'rgba(255,244,200,.85)'); hl.addColorStop(.25, 'rgba(255,214,120,.35)'); hl.addColorStop(1, 'rgba(255,200,90,0)');
+      var hl = x.createRadialGradient(sx, sy, R * .4, sx, sy, R * 5); hl.addColorStop(0, 'rgba(255,244,200,.85)'); hl.addColorStop(.25, 'rgba(255,248,215,.35)'); hl.addColorStop(1, 'rgba(255,248,215,0)');
       x.fillStyle = hl; x.fillRect(0, 0, W, H);
       x.save(); x.translate(sx, sy); x.rotate(t / 9000);
       for (var i = 0; i < 14; i++) { x.rotate(Math.PI * 2 / 14); x.fillStyle = 'rgba(255,240,190,.16)'; x.beginPath(); x.moveTo(R * 1.25, -R * .12); x.lineTo(R * (4.2 + .5 * Math.sin(t / 700 + i)), 0); x.lineTo(R * 1.25, R * .12); x.fill(); }
