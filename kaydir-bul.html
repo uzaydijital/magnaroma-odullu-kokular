@@ -3,7 +3,7 @@
 <title>Kaydır Bul · Koku Kimliğin · Magnaroma</title>
 <style>@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;600;700;800&display=swap');
 :root{
-  --black:#000;--navy:#14213d;--vurgu:#8c2f39;--vurgu-acik:#e9dcc5;--orange:var(--vurgu);
+  --black:#000;--navy:#14213d;--vurgu:#8c2f39;--vurgu-acik:#dde5ec;--orange:var(--vurgu);
   --navy-2:#1d2d52;--ink:#000;--muted:#5b6272;--line:#e3e6ec;--soft:#f4f5f8;--paper:#fff;
   --vurgu-soft:rgba(140,47,57,.1);
   --serif:'DM Serif Display',Georgia,serif;--sans:'Figtree',-apple-system,system-ui,sans-serif;
@@ -134,12 +134,12 @@ img{display:block;max-width:100%}
 .kb-muhur{position:relative;width:190px;height:190px;margin:6px auto 0}
 .kb-muhur svg.yazi{position:absolute;inset:0;width:100%;height:100%;animation:don 26s linear infinite}
 .kb-muhur svg.yazi text{fill:var(--vurgu-acik);font:700 11px var(--sans)}
-.kb-muhur .ic{position:absolute;inset:30px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#2a3d6b,#0d1529 70%);border:1px solid rgba(233,220,197,.55);box-shadow:0 0 0 6px rgba(233,220,197,.08),0 0 60px rgba(233,220,197,.35)}
+.kb-muhur .ic{position:absolute;inset:30px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#2a3d6b,#0d1529 70%);border:1px solid rgba(221,229,236,.55);box-shadow:0 0 0 6px rgba(221,229,236,.08),0 0 60px rgba(221,229,236,.35)}
 .kb-muhur .ic svg{width:60px;height:60px;fill:none;stroke:var(--vurgu-acik);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
 @keyframes don{to{transform:rotate(360deg)}}
 .kb-kim{text-align:center;margin-top:14px}
 .kb-kim small{display:block;font-size:12px;font-weight:800;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.7)}
-.kb-ad{font-family:var(--serif);font-weight:400;font-size:clamp(44px,8vw,84px);line-height:1;margin-top:10px;background:linear-gradient(180deg,#ffffff 0%,#e9dcc5 55%,#b9a27e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 30px rgba(233,220,197,.35))}
+.kb-ad{font-family:var(--serif);font-weight:400;font-size:clamp(44px,8vw,84px);line-height:1;margin-top:10px;background:linear-gradient(180deg,#ffffff 0%,#dde5ec 55%,#9fb1c2 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 30px rgba(221,229,236,.35))}
 .kb-ad span{display:inline-block;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
 .kb-ad.ac span{opacity:1;transform:none}
 .kb-acik{font-size:17px;color:rgba(255,255,255,.85);max-width:520px;margin:14px auto 0;line-height:1.5;opacity:0;transition:opacity .8s .9s}
@@ -148,7 +148,7 @@ img{display:block;max-width:100%}
 .kb-cub div{display:grid;grid-template-columns:96px 1fr 44px;gap:12px;align-items:center;font-size:14px;font-weight:600}
 .kb-cub div span:last-child{text-align:right;color:var(--vurgu-acik);font-variant-numeric:tabular-nums}
 .kb-cub em{height:8px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;display:block}
-.kb-cub em i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#b9a27e,#e9dcc5,#fffaf0);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.kb-cub em i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#9fb1c2,#dde5ec,#f4f7fa);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
 .kb-on{margin-top:34px;opacity:0;transform:translateY(20px);transition:opacity .8s 1.6s,transform .8s 1.6s}
 .kb-son.ac .kb-on{opacity:1;transform:none}
 .kb-on h4{font-family:var(--serif);font-weight:400;font-size:26px;text-align:center}
@@ -392,7 +392,7 @@ function railKur(kok) {
     (function f(t) {
       if (!$('#kb').classList.contains('bitti')) { x.clearRect(0, 0, W, H); return; }
       x.clearRect(0, 0, W, H); var g = (t - t0) / 1000;
-      if (g < 1.4) { var hl = x.createRadialGradient(cx, cy, 0, cx, cy, 260 * Math.min(1, g * 2)); hl.addColorStop(0, 'rgba(233,220,197,' + (.45 * (1 - g / 1.4)) + ')'); hl.addColorStop(1, 'rgba(233,220,197,0)'); x.fillStyle = hl; x.fillRect(0, 0, W, H); }
+      if (g < 1.4) { var hl = x.createRadialGradient(cx, cy, 0, cx, cy, 260 * Math.min(1, g * 2)); hl.addColorStop(0, 'rgba(221,229,236,' + (.45 * (1 - g / 1.4)) + ')'); hl.addColorStop(1, 'rgba(221,229,236,0)'); x.fillStyle = hl; x.fillRect(0, 0, W, H); }
       P.forEach(function (p) {
         if (p.yuz) { p.y += p.vy; p.x += Math.sin(t / 1200 + p.r * 5) * .25; if (p.y < -5) { p.y = H + 5; p.x = Math.random() * W; } }
         else { p.x += p.vx; p.y += p.vy; p.vx *= .965; p.vy = p.vy * .965 + .05; p.o *= .988; }
@@ -426,25 +426,25 @@ function railKur(kok) {
       // mühür
       var mx = 540, my = 720, mr = 92;
       x.fillStyle = '#0d1529'; x.beginPath(); x.arc(mx, my, mr, 0, 7); x.fill();
-      x.strokeStyle = '#e9dcc5'; x.lineWidth = 3; x.stroke();
-      x.strokeStyle = 'rgba(233,220,197,.35)'; x.lineWidth = 2; x.beginPath(); x.arc(mx, my, mr + 16, 0, 7); x.stroke();
+      x.strokeStyle = '#dde5ec'; x.lineWidth = 3; x.stroke();
+      x.strokeStyle = 'rgba(221,229,236,.35)'; x.lineWidth = 2; x.beginPath(); x.arc(mx, my, mr + 16, 0, 7); x.stroke();
       var ik = new Path2D(IK[R.a].match(/d="([^"]+)"/g) ? IK[R.a].match(/d="([^"]+)"/g).map(function (d) { return d.slice(3, -1); }).join(' ') : '');
-      x.save(); x.translate(mx - 60, my - 60); x.scale(5, 5); x.strokeStyle = '#e9dcc5'; x.lineWidth = .32; x.lineCap = x.lineJoin = 'round'; x.stroke(ik);
+      x.save(); x.translate(mx - 60, my - 60); x.scale(5, 5); x.strokeStyle = '#dde5ec'; x.lineWidth = .32; x.lineCap = x.lineJoin = 'round'; x.stroke(ik);
       (IK[R.a].match(/<circle[^>]+>/g) || []).forEach(function (cc) { var a = +cc.match(/cx="([\d.]+)"/)[1], b = +cc.match(/cy="([\d.]+)"/)[1], r = +cc.match(/r="([\d.]+)"/)[1]; x.beginPath(); x.arc(a, b, r, 0, 7); x.stroke(); });
       x.restore();
       x.textAlign = 'center'; x.fillStyle = 'rgba(255,255,255,.75)'; x.font = '700 30px Figtree'; if ('letterSpacing' in x) x.letterSpacing = '10px';
       x.fillText('KOKU KİMLİĞİM', 545, 880); if ('letterSpacing' in x) x.letterSpacing = '0px';
-      var ag = x.createLinearGradient(0, 900, 0, 1035); ag.addColorStop(0, '#ffffff'); ag.addColorStop(.55, '#e9dcc5'); ag.addColorStop(1, '#b9a27e');
+      var ag = x.createLinearGradient(0, 900, 0, 1035); ag.addColorStop(0, '#ffffff'); ag.addColorStop(.55, '#dde5ec'); ag.addColorStop(1, '#9fb1c2');
       x.fillStyle = ag; var fs = 132; x.font = fs + 'px "DM Serif Display"'; while (x.measureText(tip[0]).width > 940) { fs -= 6; x.font = fs + 'px "DM Serif Display"'; }
-      x.shadowColor = 'rgba(233,220,197,.45)'; x.shadowBlur = 40; x.fillText(tip[0], 540, 1020); x.shadowBlur = 0;
+      x.shadowColor = 'rgba(221,229,236,.45)'; x.shadowBlur = 40; x.fillText(tip[0], 540, 1020); x.shadowBlur = 0;
       x.fillStyle = 'rgba(255,255,255,.85)'; x.font = '500 38px Figtree'; var son = sar(x, tip[1], 540, 1095, 860, 52);
       // aile çubukları
       var y0 = son + 85; x.textAlign = 'left';
       R.oran.forEach(function (o, i) {
         var y = y0 + i * 66; x.fillStyle = '#fff'; x.font = '700 32px Figtree'; x.fillText(ADI[o[0]], 150, y + 11);
         x.fillStyle = 'rgba(255,255,255,.14)'; yuvarlak(x, 360, y - 8, 470, 16, 8); x.fill();
-        var bg2 = x.createLinearGradient(360, 0, 830, 0); bg2.addColorStop(0, '#b9a27e'); bg2.addColorStop(1, '#f3eadb'); x.fillStyle = bg2; yuvarlak(x, 360, y - 8, Math.max(16, 470 * o[1] / R.oran[0][1]), 16, 8); x.fill();
-        x.fillStyle = '#e9dcc5'; x.textAlign = 'right'; x.fillText('%' + o[1], 930, y + 11); x.textAlign = 'left';
+        var bg2 = x.createLinearGradient(360, 0, 830, 0); bg2.addColorStop(0, '#9fb1c2'); bg2.addColorStop(1, '#f4f7fa'); x.fillStyle = bg2; yuvarlak(x, 360, y - 8, Math.max(16, 470 * o[1] / R.oran[0][1]), 16, 8); x.fill();
+        x.fillStyle = '#dde5ec'; x.textAlign = 'right'; x.fillText('%' + o[1], 930, y + 11); x.textAlign = 'left';
       });
       // önerilen şişeler
       var py = y0 + 3 * 66 + 50, ts = 236, gap = 36, sx = (1080 - 3 * ts - 2 * gap) / 2;
@@ -453,9 +453,9 @@ function railKur(kok) {
         var X = sx + i * (ts + gap); x.save(); yuvarlak(x, X, py, ts, ts, 28); x.fillStyle = '#fff'; x.fill(); x.clip(); if (sise[i]) kapla(x, sise[i], X, py, ts, ts); x.restore();
         x.fillStyle = '#fff'; x.font = '34px "DM Serif Display"'; var nm = p.n; while (x.measureText(nm).width > ts + 20 && nm.length > 3) nm = nm.slice(0, -2) + '…'; x.fillText(nm, X + ts / 2, py + ts + 46);
       });
-      x.fillStyle = '#e9dcc5'; x.font = '700 34px Figtree'; x.fillText('magnaroma.com.tr', 540, 1858);
+      x.fillStyle = '#dde5ec'; x.font = '700 34px Figtree'; x.fillText('magnaroma.com.tr', 540, 1858);
       x.fillStyle = 'rgba(255,255,255,.6)'; x.font = '500 28px Figtree'; x.fillText('Seninki ne? Kaydır, bul.', 540, 1810);
-      x.strokeStyle = 'rgba(233,220,197,.5)'; x.lineWidth = 3; yuvarlak(x, 28, 28, 1024, 1864, 36); x.stroke();
+      x.strokeStyle = 'rgba(221,229,236,.5)'; x.lineWidth = 3; yuvarlak(x, 28, 28, 1024, 1864, 36); x.stroke();
       return new Promise(function (ok) { c.toBlob(ok, 'image/png'); });
     });
   }

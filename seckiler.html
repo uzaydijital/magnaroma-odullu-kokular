@@ -3,7 +3,7 @@
 <title>Magnaroma Seçkileri</title>
 <style>@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;600;700;800&display=swap');
 :root{
-  --black:#000;--navy:#14213d;--vurgu:#8c2f39;--vurgu-acik:#e9dcc5;--orange:var(--vurgu);
+  --black:#000;--navy:#14213d;--vurgu:#8c2f39;--vurgu-acik:#dde5ec;--orange:var(--vurgu);
   --navy-2:#1d2d52;--ink:#000;--muted:#5b6272;--line:#e3e6ec;--soft:#f4f5f8;--paper:#fff;
   --vurgu-soft:rgba(140,47,57,.1);
   --serif:'DM Serif Display',Georgia,serif;--sans:'Figtree',-apple-system,system-ui,sans-serif;
@@ -86,9 +86,9 @@ img{display:block;max-width:100%}
   --red:#b3192b;       /* yılbaşı kırmızısı */
   --red-2:#8e1120;
   --vurgu:#b3192b;     /* açık zeminde vurgu: yılbaşı kırmızısı */
-  --vurgu-acik:#e9dcc5; /* koyu zeminde vurgu: şampanya */
-  --soft:#f7f1e8;      /* krem */
-  --line:#eadfce;
+  --vurgu-acik:#dde5ec; /* koyu zeminde vurgu: şampanya */
+  --soft:#fbfaf4;      /* fildişi */
+  --line:#e5e4dd;
   --vurgu-soft:rgba(179,25,43,.1);
 }
 /* koyu alanlarda kar taneleri */
@@ -117,13 +117,12 @@ img{display:block;max-width:100%}
 html,body{background:#fff}
 .sk{background:#fff;padding:8px 0 4px}
 .sk-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;position:relative;z-index:1}
-.sk-tab{display:flex;align-items:center;gap:12px;padding:14px 16px 15px;border:1px solid transparent;border-bottom:0;border-radius:18px 18px 0 0;background:#f5f3f0;cursor:pointer;font:inherit;color:var(--muted);text-align:left;transition:background .15s,color .15s;position:relative}
-.sk-tab:hover{background:#eeeae4;color:var(--navy)}
+.sk-tab{display:flex;align-items:center;gap:12px;padding:14px 16px 15px;border:1px solid transparent;border-bottom:0;border-radius:18px 18px 0 0;background:#f3f3f1;cursor:pointer;font:inherit;color:var(--muted);text-align:left;transition:background .15s,color .15s;position:relative}
+.sk-tab:hover{background:#ebebe8;color:var(--navy)}
 .sk-tab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .sk-tab b{display:block;font-size:16px;line-height:1.15;color:inherit}
 .sk-tab small{display:block;font-size:12.5px;font-weight:500;opacity:.85;margin-top:2px}
 .sk-tab.is-on{background:#fff;color:var(--navy);border-color:var(--line)}
-.sk-tab.is-on::before{content:"";position:absolute;left:16px;right:16px;top:-1px;height:3px;border-radius:0 0 3px 3px;background:var(--vurgu)}
 .sk-tab.is-on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#fff}
 .sk-panel{background:#fff;border:1px solid var(--line);border-radius:0 0 22px 22px;padding:20px 18px 16px;margin-top:-1px}
 .sk-ph{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-bottom:14px}

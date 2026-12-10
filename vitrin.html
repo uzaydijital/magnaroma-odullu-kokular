@@ -3,7 +3,7 @@
 <title>Magnaroma Vitrin</title>
 <style>@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;600;700;800&display=swap');
 :root{
-  --black:#000;--navy:#14213d;--vurgu:#8c2f39;--vurgu-acik:#e9dcc5;--orange:var(--vurgu);
+  --black:#000;--navy:#14213d;--vurgu:#8c2f39;--vurgu-acik:#dde5ec;--orange:var(--vurgu);
   --navy-2:#1d2d52;--ink:#000;--muted:#5b6272;--line:#e3e6ec;--soft:#f4f5f8;--paper:#fff;
   --vurgu-soft:rgba(140,47,57,.1);
   --serif:'DM Serif Display',Georgia,serif;--sans:'Figtree',-apple-system,system-ui,sans-serif;
@@ -86,9 +86,9 @@ img{display:block;max-width:100%}
   --red:#b3192b;       /* yılbaşı kırmızısı */
   --red-2:#8e1120;
   --vurgu:#b3192b;     /* açık zeminde vurgu: yılbaşı kırmızısı */
-  --vurgu-acik:#e9dcc5; /* koyu zeminde vurgu: şampanya */
-  --soft:#f7f1e8;      /* krem */
-  --line:#eadfce;
+  --vurgu-acik:#dde5ec; /* koyu zeminde vurgu: şampanya */
+  --soft:#fbfaf4;      /* fildişi */
+  --line:#e5e4dd;
   --vurgu-soft:rgba(179,25,43,.1);
 }
 /* koyu alanlarda kar taneleri */
@@ -138,14 +138,14 @@ html,body{background:transparent}
 .vt-gun li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
 .vt-gun li:first-child{align-items:flex-start;text-align:left}
 .vt-gun li:last-child{align-items:flex-end;text-align:right}
-.vt-gun .nk{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #cbb48f;margin:6px 0 4px}
+.vt-gun .nk{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #c3ced8;margin:6px 0 4px}
 .vt-gun li:nth-child(2) .nk{border-color:#b07a7f}.vt-gun li:nth-child(3) .nk{border-color:var(--red)}.vt-gun li:last-child .nk{border-color:var(--navy)}
 .vt-gun b{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1;color:var(--navy)}
 .vt-gun small{font-size:12.5px;color:var(--muted);font-weight:600}
 .vt-gun small .k{display:none}
 .vt-gun .bo{display:block;width:20px;height:20px}
 .vt-gun svg{display:block;width:20px;height:20px;fill:none;stroke:var(--navy);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.vt-cizgi{position:absolute;left:29px;right:29px;top:61px;height:4px;border-radius:4px;background:linear-gradient(90deg,#cbb48f,#b07a7f 35%,var(--red) 68%,var(--navy))}
+.vt-cizgi{position:absolute;left:29px;right:29px;top:61px;height:4px;border-radius:4px;background:linear-gradient(90deg,#c3ced8,#b07a7f 35%,var(--red) 68%,var(--navy))}
 .vt-cizgi::after{content:"";position:absolute;top:50%;left:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:radial-gradient(circle,#fff 0 3px,rgba(176,122,127,.9) 4px,rgba(176,122,127,0) 11px);animation:vtYol 7s ease-in-out infinite}
 @keyframes vtYol{0%{left:0;opacity:0}8%{opacity:1}85%{left:100%;opacity:1}100%{left:100%;opacity:0}}
 .vt-gun .not{position:relative;z-index:1;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted);text-align:center}
