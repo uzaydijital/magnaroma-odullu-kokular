@@ -8,13 +8,17 @@ html,body{margin:0;padding:0;background:#fff}
 .dv video,.dv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .dv video{transition:transform .6s ease}
 .dv:hover video{transform:scale(1.015)}
-@media (max-width:700px){.dv{border-radius:14px}}
+/* telefonda kare video (1080x1080) */
+@media (max-width:700px){.dv{border-radius:14px;aspect-ratio:1/1}}
 </style></head>
 <body>
 <!-- ===== AYAR: tıklanınca gidilecek sayfa ===== -->
 <a class="dv" id="dv" href="https://magnaroma.com.tr/3lu-deneyim-seti-1" target="_top" aria-label="3'lü Deneyim Seti: Alışverişe başla">
-  <img src="deneyim-poster.jpg" alt="Tek koku, üç farklı deneyim: 3'lü Deneyim Seti">
-  <video muted loop playsinline autoplay preload="auto" poster="deneyim-poster.jpg" aria-hidden="true"></video>
+  <picture>
+    <source media="(max-width:700px)" srcset="deneyim-mobil-poster.jpg">
+    <img src="deneyim-poster.jpg" alt="Tek koku, üç farklı deneyim: 3'lü Deneyim Seti">
+  </picture>
+  <video muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
 </a>
 <script>var ALAN = 'deneyim-video';</script>
 <script>/* Ortak yardımcılar: fiyat, görsel, kart, iframe yüksekliği */
@@ -59,10 +63,19 @@ function railKur(kok) {
 
 (function () {
   var v = document.querySelector('#dv video');
-  /* telefonda küçük, bilgisayarda büyük video */
-  v.src = (window.innerWidth <= 700 ? 'deneyim-960.mp4' : 'deneyim-1920.mp4');
-  v.muted = true;
-  var p = v.play(); if (p && p.catch) p.catch(function () {});
+  /* telefonda kare mobil video, bilgisayarda yatay video */
+  var mq = window.matchMedia('(max-width:700px)');
+  function sec() {
+    var mobil = mq.matches;
+    var src = mobil ? 'deneyim-mobil.mp4' : 'deneyim-1920.mp4';
+    if (v.getAttribute('src') === src) return;
+    v.poster = mobil ? 'deneyim-mobil-poster.jpg' : 'deneyim-poster.jpg';
+    v.src = src;
+    v.muted = true;
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+  }
+  sec();
+  if (mq.addEventListener) mq.addEventListener('change', sec); else if (mq.addListener) mq.addListener(sec);
 })();
 </script>
 </body></html>
