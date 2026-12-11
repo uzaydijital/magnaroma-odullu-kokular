@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hediye Merdiveni · Magnaroma</title>
+<style>@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;600;700;800&display=swap');
+:root{
+  --black:#000;--navy:#14213d;--vurgu:#8c2f39;--vurgu-acik:#dde5ec;--orange:var(--vurgu);
+  --navy-2:#1d2d52;--ink:#000;--muted:#5b6272;--line:#e3e6ec;--soft:#f4f5f8;--paper:#fff;
+  --vurgu-soft:rgba(140,47,57,.1);
+  --serif:'DM Serif Display',Georgia,serif;--sans:'Figtree',-apple-system,system-ui,sans-serif;
+  --r:16px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:transparent}
+body{font-family:var(--sans);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+.m-wrap{max-width:1200px;margin:0 auto;padding:28px 16px}
+.m-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--navy)}
+.m-eyebrow::before{display:none}
+.m-dark .m-eyebrow{color:var(--vurgu-acik)}
+.m-title{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4vw,44px);line-height:1.08;margin-top:10px;color:var(--navy)}
+.m-title em{font-style:italic;background:linear-gradient(transparent 62%,rgba(140,47,57,.16) 62%,rgba(140,47,57,.16) 92%,transparent 92%);padding:0 .06em}
+.m-dark .m-title{color:#fff}
+.m-dark .m-title em{background:none;color:var(--vurgu-acik)}
+.m-lead{color:var(--muted);font-size:15px;margin-top:8px;max-width:620px}
+.m-dark .m-lead{color:rgba(255,255,255,.72)}
+.m-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.m-dark{background:var(--navy);color:#fff}
+.m-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 22px;border-radius:999px;border:1px solid transparent;font:700 14px/1 var(--sans);letter-spacing:.01em;text-decoration:none;cursor:pointer;transition:transform .15s,background .15s,opacity .15s;white-space:nowrap}
+.m-btn:hover{transform:translateY(-1px)}
+.m-btn--navy{background:var(--navy);color:#fff}
+.m-btn--navy:hover{background:#000}
+.m-btn--orange{background:var(--vurgu-acik);color:var(--navy)}
+.m-btn--ghost{border-color:var(--line);background:#fff;color:var(--navy)}
+.m-dark .m-btn--ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.m-btn[disabled],.m-btn.is-off{opacity:.45;pointer-events:none}
+.m-chips{display:flex;flex-wrap:wrap;gap:8px}
+.m-chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;cursor:pointer;transition:all .15s;color:var(--navy)}
+.m-chip:hover{border-color:var(--navy)}
+.m-chip.is-on{background:var(--navy);border-color:var(--navy);color:#fff}
+.m-dark .m-chip{background:transparent;color:#fff;border-color:rgba(255,255,255,.25)}
+.m-dark .m-chip.is-on{background:var(--vurgu-acik);border-color:var(--vurgu-acik);color:var(--navy)}
+/* ürün kartı */
+.m-card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s}
+.m-card:hover{transform:translateY(-3px);box-shadow:0 18px 40px -28px rgba(20,33,61,.55)}
+.m-card__img{aspect-ratio:4/5;background:var(--soft);overflow:hidden}
+.m-card__img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.m-card:hover .m-card__img img{transform:scale(1.04)}
+.m-card__body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.m-card__name{font-family:var(--serif);font-size:20px;line-height:1.15;color:var(--navy)}
+.m-card__meta{font-size:12px;color:var(--muted)}
+.m-price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.m-price b{font-size:16px;font-weight:800;color:var(--navy)}
+.m-price s{font-size:13px;color:#9aa1ad}
+.m-badge{position:absolute;top:10px;left:10px;z-index:2;background:var(--vurgu);color:#fff;font-weight:800;font-size:12px;padding:5px 9px;border-radius:8px}
+.m-badge--out{background:var(--navy);color:#fff}
+.m-card.is-out .m-card__img img{opacity:.55;filter:grayscale(.4)}
+/* yatay kaydırma */
+.m-rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/4.3);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none;-ms-overflow-style:none}
+.m-rail::-webkit-scrollbar{display:none}
+.m-rail>*{scroll-snap-align:start}
+.m-rail-nav{display:flex;gap:8px}
+.m-arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--navy)}
+.m-arrow:hover{border-color:var(--navy)}
+.m-dark .m-arrow{background:transparent;border-color:rgba(255,255,255,.3);color:#fff}
+.m-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.m-note{font-size:12px;color:var(--muted)}
+.m-dark .m-note{color:rgba(255,255,255,.55)}
+@media (max-width:900px){.m-rail{grid-auto-columns:calc((100% - 32px)/2.4)}}
+@media (max-width:560px){
+  .m-wrap{padding:22px 14px}
+  .m-rail{grid-auto-columns:68%}
+  .m-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .m-card__name{font-size:18px}
+  .m-card__body{padding:10px 11px 12px}
+  .m-rail-nav{display:none}
+}
+
+html,body{background:#fff}
+.hm{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px 20px;max-width:1200px;margin:0 auto}
+.hm-ust{display:flex;align-items:center;gap:14px}
+.hm-ik{flex:0 0 46px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--vurgu-soft);color:var(--vurgu)}
+.hm-ik svg{width:22px;height:22px}
+.hm-msg{font-size:17px;line-height:1.35;color:var(--navy);font-weight:500}
+.hm-msg b{font-weight:800;color:var(--vurgu)}
+.hm-alt{font-size:14px;color:var(--muted);margin-top:3px}
+.hm-alt b{color:var(--navy);font-weight:700}
+
+.hm-yol{position:relative;margin-top:22px}
+.hm-ray{position:absolute;left:0;width:87.5%;top:23px;height:6px;border-radius:6px;background:#eef0f3;overflow:hidden}
+.hm-ray i{display:block;height:100%;width:0;border-radius:6px;background:var(--vurgu);transition:width .8s cubic-bezier(.22,.8,.3,1)}
+.hm-adim{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.hm-adim li{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.hm-dk{position:relative;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#f3f4f6;color:#9aa1ad;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);transition:background .3s,color .3s,box-shadow .3s}
+.hm-dk svg{width:24px;height:24px}
+.hm-tik{position:absolute;right:-3px;top:-3px;width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;display:none;place-items:center;border:2px solid #fff}
+.hm-tik svg{width:11px;height:11px}
+.hm-ad{margin-top:9px;font-size:14px;font-weight:700;color:#9aa1ad;line-height:1.2}
+.hm-tl{font-size:12.5px;color:#9aa1ad;margin-top:2px}
+
+.is-ok .hm-dk{background:var(--vurgu);color:#fff;box-shadow:0 0 0 1px var(--vurgu)}
+.is-ok .hm-tik{display:grid}
+.is-ok .hm-ad{color:var(--navy)}
+.is-ok .hm-tl{color:var(--muted)}
+.is-sira .hm-dk{background:#fff;color:var(--vurgu);box-shadow:0 0 0 2px var(--vurgu)}
+.is-sira .hm-dk::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--vurgu);opacity:0;animation:hmNabiz 2.2s ease-out infinite}
+.is-sira .hm-ad{color:var(--navy)}
+.is-sira .hm-tl{color:var(--vurgu);font-weight:700}
+.is-yeni .hm-dk{animation:hmPop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hmNabiz{0%{transform:scale(.9);opacity:.55}100%{transform:scale(1.25);opacity:0}}
+@keyframes hmPop{0%{transform:scale(.7)}100%{transform:scale(1)}}
+
+@media (max-width:560px){
+  .hm{padding:16px 14px 16px;border-radius:14px}
+  .hm-ust{align-items:flex-start;gap:11px}
+  .hm-ik{flex-basis:38px;width:38px;height:38px}
+  .hm-ik svg{width:19px;height:19px}
+  .hm-msg{font-size:15px}
+  .hm-alt{font-size:13px}
+  .hm-yol{margin-top:18px}
+  .hm-ray{top:19px;height:5px}
+  .hm-dk{width:44px;height:44px}
+  .hm-dk svg{width:20px;height:20px}
+  .hm-ad{font-size:12px;margin-top:7px}
+  .hm-tl{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){.hm-ray i{transition:none}.is-sira .hm-dk::after,.is-yeni .hm-dk{animation:none}}
+</style></head>
+<body>
+<section class="hm" id="hm">
+  <div class="hm-ust">
+    <span class="hm-ik" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M12 8v13"/><path d="M12 8C10.5 4.5 8.6 3.3 7.4 4.1c-1.2.8-.6 3.1 4.6 3.9zm0 0c1.5-3.5 3.4-4.7 4.6-3.9 1.2.8.6 3.1-4.6 3.9z"/></svg></span>
+    <div aria-live="polite">
+      <p class="hm-msg" id="hm-msg"></p>
+      <p class="hm-alt" id="hm-alt"></p>
+    </div>
+  </div>
+  <div class="hm-yol">
+    <div class="hm-ray"><i id="hm-dolu"></i></div>
+    <ol class="hm-adim" id="hm-adim"></ol>
+  </div>
+</section>
+<script>var ALAN = 'hediye-merdiveni';</script>
+<script>/* Ortak yardımcılar: fiyat, görsel, kart, iframe yüksekliği */
+var SITE = 'https://magnaroma.com.tr/';
+var WA = '905057728991';
+function fiyat(n) { return '₺ ' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function gorsel(yol, boy) { return yol ? VERI.img + yol.replace('/', '/' + (boy || 540) + '/') : ''; }
+function link(slug) { return SITE + slug; }
+function indirim(p) { return p.o ? Math.round(100 - (100 * p.p) / p.o) : 0; }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function $(s, r) { return (r || document).querySelector(s); }
+function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+function kart(p, ek) {
+  var d = indirim(p);
+  return '<a class="m-card' + (p.st === false ? ' is-out' : '') + '" href="' + link(p.s) + '" target="_top">' +
+    (p.st === false ? '<span class="m-badge m-badge--out">Tükendi</span>' : d ? '<span class="m-badge">%' + d + ' İndirim</span>' : '') +
+    '<div class="m-card__img"><img loading="lazy" src="' + gorsel(p.i) + '" alt="' + esc(p.n) + '"></div>' +
+    '<div class="m-card__body"><div class="m-card__name">' + esc(p.n) + '</div>' + (ek || '') +
+    '<div class="m-price"><b>' + fiyat(p.p) + '</b>' + (p.o ? '<s>' + fiyat(p.o) + '</s>' : '') + '</div></div></a>';
+}
+function waLink(metin) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(metin); }
+var AILE = { aromatik: 'Aromatik', ciceksi: 'Çiçeksi', meyveli: 'Meyveli', oryantal: 'Oryantal', baharatli: 'Baharatlı', gourmand: 'Gourmand', odunsu: 'Odunsu', ferah: 'Ferah' };
+/* Rail okları */
+function railKur(kok) {
+  $$('[data-rail]', kok).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var r = $(btn.getAttribute('data-rail'), kok);
+      r.scrollBy({ left: (btn.hasAttribute('data-geri') ? -1 : 1) * r.clientWidth * 0.8, behavior: 'smooth' });
+    });
+  });
+}
+/* ikas'taki iframe'e yüksekliği bildir */
+(function () {
+  function gonder() {
+    try { parent.postMessage({ tip: 'magnaroma-alan', alan: ALAN, h: Math.ceil(document.documentElement.getBoundingClientRect().height) }, '*'); } catch (e) {}
+  }
+  window.addEventListener('load', gonder);
+  window.addEventListener('resize', gonder);
+  if ('ResizeObserver' in window) new ResizeObserver(gonder).observe(document.documentElement);
+  setInterval(gonder, 1500);
+})();
+
+(function () {
+  /* ===== AYAR: baremler ve hediyeler (tutarlar TL) ===== */
+  var BAREM = [
+    { t: 3000,  ad: '10 ml Niş parfüm', kisa: 'Niş 10 ml',  ik: 'nis' },
+    { t: 5000,  ad: 'Roll-on',          kisa: 'Roll-on',    ik: 'roll' },
+    { t: 7000,  ad: 'Mum',              kisa: 'Mum',        ik: 'mum' },
+    { t: 10000, ad: 'Oda kokusu',       kisa: 'Oda kokusu', ik: 'oda' }
+  ];
+  var S = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
+  var IK = {
+    nis:  '<svg ' + S + '><path d="M10 3h4v3h-4z"/><path d="M9 6h6l1.5 3v10a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2V9z"/><path d="M10 13h4"/></svg>',
+    roll: '<svg ' + S + '><rect x="9" y="9" width="6" height="12" rx="2"/><path d="M10 9V6.5a2 2 0 0 1 4 0V9"/><circle cx="12" cy="4.6" r="1.2"/></svg>',
+    mum:  '<svg ' + S + '><rect x="7" y="11" width="10" height="10" rx="1.5"/><path d="M12 11V8.5"/><path d="M12 3c1.4 1.5 1.7 2.6 1 3.5a1.3 1.3 0 0 1-2 0c-.7-.9-.4-2 1-3.5z"/></svg>',
+    oda:  '<svg ' + S + '><path d="M8 13h8v6a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2z"/><path d="M10.5 13 7.5 3M12 13V2.5M13.5 13l3-10"/></svg>'
+  };
+  var TIK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+  function tl(n) { return Math.ceil(n).toLocaleString('tr-TR') + ' TL'; }
+  function liste(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' ve ' + a[a.length - 1]; }
+
+  var ol = $('#hm-adim');
+  ol.innerHTML = BAREM.map(function (b) {
+    return '<li><span class="hm-dk">' + IK[b.ik] + '<span class="hm-tik">' + TIK + '</span></span>' +
+      '<span class="hm-ad">' + esc(b.kisa) + '</span><span class="hm-tl">' + tl(b.t) + '</span></li>';
+  }).join('');
+  var lis = $$('li', ol), onceki = -1;
+
+  /* çubuğun dolu kısmı: her basamak aynı aralıkta (sütun ortaları %12.5, 37.5, 62.5, 87.5) */
+  function oran(T) {
+    var c = function (i) { return (2 * i + 1) * 12.5; };
+    if (T <= 0) return 0;
+    if (T < BAREM[0].t) return T / BAREM[0].t * c(0);
+    for (var i = 0; i < BAREM.length - 1; i++) {
+      if (T < BAREM[i + 1].t) return c(i) + (T - BAREM[i].t) / (BAREM[i + 1].t - BAREM[i].t) * 25;
+    }
+    return c(BAREM.length - 1);
+  }
+
+  function ciz(T) {
+    T = Math.max(0, Number(T) || 0);
+    var kaz = BAREM.filter(function (b) { return T >= b.t; });
+    var n = kaz.length, sira = BAREM[n];
+    var msg, alt;
+    if (n === 0 && T === 0) {
+      msg = '<b>' + tl(BAREM[0].t) + '</b> ve üzeri sepetlerde <b>' + esc(BAREM[0].ad) + '</b> hediye.';
+      alt = 'Sepetin büyüdükçe hediyelerin de büyür.';
+    } else if (n === 0) {
+      msg = 'Sepetine <b>' + tl(sira.t - T) + '</b> daha ekle, <b>' + esc(sira.ad) + '</b> hediye kazan.';
+      alt = 'Sepetin büyüdükçe hediyelerin de büyür.';
+    } else if (sira) {
+      msg = '<b>Tebrikler!</b> ' + esc(liste(kaz.map(function (b) { return b.ad; }))) + ' kazandın.';
+      alt = '<b>' + tl(sira.t - T) + '</b> daha eklersen <b>' + esc(sira.ad) + '</b> da senin.';
+    } else {
+      msg = '<b>Tebrikler!</b> Tüm hediyeleri kazandın.';
+      alt = esc(liste(kaz.map(function (b) { return b.ad; }))) + ' siparişinle birlikte geliyor.';
+    }
+    $('#hm-msg').innerHTML = msg;
+    $('#hm-alt').innerHTML = alt;
+    $('#hm-dolu').style.width = (oran(T) / 87.5 * 100) + '%';
+    lis.forEach(function (li, i) {
+      li.classList.toggle('is-ok', i < n);
+      li.classList.toggle('is-sira', i === n);
+      if (onceki >= 0 && i < n && i >= onceki) {
+        li.classList.remove('is-yeni'); void li.offsetWidth; li.classList.add('is-yeni');
+      }
+    });
+    onceki = n;
+  }
+
+  /* sepet tutarı: ikas sayfasındaki betikten gelir; önizleme için ?t=2800 */
+  var q = new URLSearchParams(location.search).get('t');
+  ciz(q != null ? parseFloat(q) : 0);
+  window.addEventListener('message', function (e) {
+    var m = e.data;
+    if (m && m.tip === 'magnaroma-sepet' && typeof m.toplam === 'number') ciz(m.toplam);
+  });
+  try { parent.postMessage({ tip: 'magnaroma-sepet-iste' }, '*'); } catch (e) {}
+})();
+</script>
+</body></html>
