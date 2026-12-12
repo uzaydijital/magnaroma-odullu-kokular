@@ -160,6 +160,19 @@ img{display:block;max-width:100%}
 .mr-ph::before{content:""}
 .mr-ph .m-rail-nav{justify-self:end}
 .mr-foot{justify-content:center}
+/* mobilde ekrana 2 ürün sığar */
+@media (max-width:600px){
+ .mr-body{padding-left:10px;padding-right:10px}
+ .mr-panel{padding-left:10px;padding-right:10px}
+ .mr .m-rail{grid-auto-columns:calc((100% - 10px)/2);gap:10px}
+ .mr .m-card__body{padding:9px 6px 11px;gap:3px}
+ .mr .m-card__name{font-size:16px}
+ .mr .m-card__meta{font-size:11.5px}
+ .mr .m-price{gap:5px}
+ .mr .m-price b{font-size:14.5px}
+ .mr .m-price s{font-size:11.5px}
+ .mr .m-badge{font-size:11px;padding:4px 8px;left:8px;top:8px}
+}
 </style></head>
 <body>
 <section class="mr yb-serit">
