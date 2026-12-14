@@ -112,7 +112,15 @@ html,body{background:#fff}
 @keyframes hmNabiz{0%{transform:scale(.9);opacity:.55}100%{transform:scale(1.25);opacity:0}}
 @keyframes hmPop{0%{transform:scale(.7)}100%{transform:scale(1)}}
 
+/* hediyeyi mağazanın eklediği not */
+.hm-not{display:flex;align-items:center;justify-content:center;gap:11px;margin-top:20px;padding:13px 16px;border-radius:12px;background:#f3f5f8;color:var(--navy)}
+.hm-not svg{flex:0 0 22px;width:22px;height:22px;color:var(--vurgu)}
+.hm-not p{font-size:14px;line-height:1.45}
+.hm-not b{font-weight:800}
+
 @media (max-width:560px){
+  .hm-not{align-items:flex-start;margin-top:16px;padding:11px 12px;gap:9px}
+  .hm-not p{font-size:13px}
   .hm{padding:16px 14px 16px;border-radius:14px}
   .hm-ust{align-items:flex-start;gap:11px}
   .hm-ik{flex-basis:38px;width:38px;height:38px}
@@ -140,6 +148,10 @@ html,body{background:#fff}
   <div class="hm-yol">
     <div class="hm-ray"><i id="hm-dolu"></i></div>
     <ol class="hm-adim" id="hm-adim"></ol>
+  </div>
+  <div class="hm-not">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.2v9.6L12 21l-8-4.2V7.200z"/><path d="M4 7.200l8 4.300 8-4.300M12 11.500V21"/></svg>
+    <p id="hm-not"></p>
   </div>
 </section>
 <script>var ALAN = 'hediye-merdiveni';</script>
@@ -241,6 +253,10 @@ function railKur(kok) {
     }
     $('#hm-msg').innerHTML = msg;
     $('#hm-alt').innerHTML = alt;
+    /* AYAR: hediyeyi bizim eklediğimizi anlatan not */
+    $('#hm-not').innerHTML = n
+      ? '<b>' + (n > 1 ? 'Hediyelerin' : 'Hediyen') + ' bizden!</b> Siparişine biz ekliyor, birlikte gönderiyoruz.'
+      : '<b>Hediyelerin bizden!</b> Kazandığın hediyeleri siparişine biz ekliyor, birlikte gönderiyoruz.';
     $('#hm-dolu').style.width = (oran(T) / 87.5 * 100) + '%';
     lis.forEach(function (li, i) {
       li.classList.toggle('is-ok', i < n);
